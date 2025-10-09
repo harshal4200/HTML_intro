@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clock</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <style>
+    /* Styling the clock container */
+    .container{
+      background: mistyrose;
+    }
+    .clock {
+      width: 200px;
+      height: 200px;
+      border: 8px solid rgb(12, 8, 9);
+      border-radius: 50%;
+      position: relative;
+      margin: 50px auto;
+      background: rgb(193, 164, 204);
+    }
+
+    /* Center dot */
+    .center {
+      width: 10px;
+      height: 10px;
+      background: black;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+    }
+
+    /* Clock hands */
+    .hand {
+      width: 50%;
+      height: 6px;
+      background: rgb(9, 59, 197);
+      position: absolute;
+      bottom: 50%;
+      transform-origin: 100%;
+      transform: rotate(360deg);
+      transition: transform 0.1s ease-in-out;
+    }
+
+    .hour {
+      height: 6px;
+      background: black;
+      width: 30%;
+    }
+
+    .minute {
+      height: 4px;
+      background: gray;
+      width: 40%;
+    }
+
+    .second {
+      height: 2px;
+      background: red;
+      width: 40;
+    }
+  </style>
+  <body>
+    
+<div class="container my-5">
+  <div class="p-5 mb bg-body-tertiary rounded-3">
+    <div class="container-fluid py-5">
+      <h1>Current Local Date and Time</h1>
+    <p id="localDateTime"></p>
+
+    <script>
+        // Function to display the current date and time in the user's local format
+        function showLocalDateTime() {
+            const now = new Date(); // Get the current date and time
+            const localDateTime = now.toLocaleString(); // Convert to local date and time format
+            document.getElementById("localDateTime").textContent = localDateTime; // Display in the HTML
+        }
+
+        // Call the function to display the date and time
+        showLocalDateTime();
+
+        // Optional: Update the time every second
+        setInterval(showLocalDateTime, 1000);
+    </script>
+      </h2>
+      <div>
+        
+  <label for="timezone">Select a Time Zone:</label>
+  <select id="timezone">
+    <option value="Asia/Kolkata">Asia/Kolkata (India)</option>
+    <option value="America/New_York">America/New_York (USA)</option>
+    <option value="Europe/London">Europe/London (UK)</option>
+    <option value="Australia/Sydney">Australia/Sydney (Australia)</option>
+    <option value="UTC">UTC (Coordinated Universal Time)</option>
+  </select>
+  <p id="time">Current Time: </p>
+
+  <script>
+    // Function to update the time for the selected time zone
+    function updateTime() {
+      const timezone = document.getElementById("timezone").value;
+      const now = new Date();
+
+      // Format the time using Intl.DateTimeFormat
+      const formatter = new Intl.DateTimeFormat("en-US", {
+        timeZone: timezone,
+        timeStyle: "medium",
+        dateStyle: "long",
+      });
+
+      // Display the formatted time
+      document.getElementById("time").textContent = `Current Time: ${formatter.format(now)}`;
+    }
+
+    // Update time on page load and when the timezone changes
+    document.getElementById("timezone").addEventListener("change", updateTime);
+    updateTime(); // Initial call
+  </script>
+        <div class="clock">
+    <div class="center"></div>
+    <div class="hand hour" id="hour-hand"></div>
+    <div class="hand minute" id="minute-hand"></div>
+    <div class="hand second" id="second-hand"></div>
+  </div>
+
+  <script>
+    // Function to update the clock hands
+    function updateClock() {
+      const now = new Date();
+
+      // Get current hours, minutes, and seconds
+      const hours = now.getHours();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+
+      // Calculate the rotation angles
+      const hourAngle = (hours % 12) * 30 + (minutes / 60) * 30; // 360° / 12 = 30° per hour
+      const minuteAngle = minutes * 6 + (seconds / 60) * 6; // 360° / 60 = 6° per minute
+      const secondAngle = seconds * 6; // 360° / 60 = 6° per second
+
+      // Rotate the hands
+      document.getElementById('hour-hand').style.transform = `rotate(${hourAngle}deg)`;
+      document.getElementById('minute-hand').style.transform = `rotate(${minuteAngle}deg)`;
+      document.getElementById('second-hand').style.transform = `rotate(${secondAngle}deg)`;
+    }
+
+    // Update the clock every second
+    setInterval(updateClock, 1000);
+
+    // Initialize the clock
+    updateClock();
+  </script>
+      </div>
+    </div>
+  </div>
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+<script>
+  date=new Date();
+  document.getElementById("date").innerHTML=date.toDateString();  
+  document.getElementById("time").innerHTML=date.toLocaleTimeString();
+
+  var time=new Date();
+  time.getHours();
+  time.getMinutes();
+  time.getSeconds();
+  document.getElementById("time").innerHTML=time.getHours()+":"+time.getMinutes()+":"+time.getSeconds();
+  
+  
+  
+  </script>
+  </body>
+</html>
+
+
+
+
+
+
